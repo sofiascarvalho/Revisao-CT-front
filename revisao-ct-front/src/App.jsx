@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Login from './pages/login.jsx'
 import Acesso from './pages/acesso.jsx'
 import Register from './pages/register.jsx'
+import Principal from './pages/principal.jsx'
 
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/" element={<Acesso />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/principal" element={<Principal/>} />
       </Routes>
     </BrowserRouter>
   )

@@ -1,0 +1,33 @@
+.container-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%; /* <-- ADICIONE ISSO para garantir a largura total */
+    height: 100vh;
+    gap: 1rem;
+    background: #274FC7;
+  }
+  
+  .username,
+  .password {
+    padding: 10px;
+    width: 300px; /* <-- Aumentei um pouco a largura dos campos */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: transparent;
+  }
+
+  .buttonLogin {
+    padding: 10px 20px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .buttonLogin:hover {
+    background-color: #0056b3;
+  }
+  

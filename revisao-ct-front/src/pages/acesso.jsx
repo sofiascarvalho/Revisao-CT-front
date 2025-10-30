@@ -1,10 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom'
 import './acesso.css'
+import bookImg from '../assets/book-removebg-preview.png'
 
 export default function Acesso() {
   const navigate = useNavigate()
   return (
-    <div className="screen">
+    <div className="screen access">
       <div className="card">
         <div className="left">
           <div className="logo-row">
@@ -20,11 +21,7 @@ export default function Acesso() {
         </div>
         <div className="right">
           <div className="curve" />
-          <div className="layers">
-            <div className="layer l1" />
-            <div className="layer l2" />
-            <div className="layer l3" />
-          </div>
+          <img className="hero-image" src={bookImg} alt="Logo Bibliotech" />
         </div>
       </div>
     </div>

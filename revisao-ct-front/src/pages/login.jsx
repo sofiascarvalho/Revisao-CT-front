@@ -1,12 +1,15 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { loginWithCredentials } from '../services/api'
 import './login.css' // se quiser adicionar estilos
+import bookImg from '../assets/book-removebg-preview.png'
 
 export default function Login() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const navigate = useNavigate()
 
   const handleLogin = async () => {
     if (!username || !password) {
@@ -20,8 +23,7 @@ export default function Login() {
       if (!user) {
         setError('Credenciais inválidas')
       } else {
-        alert('Login realizado com sucesso!')
-        // TODO: navegar para página principal quando existir
+        navigate('/principal')
       }
     } catch (e) {
       setError(e.message || 'Erro ao autenticar')
@@ -31,17 +33,15 @@ export default function Login() {
   }
 
   return (
-    <div className="screen">
+    <div className="screen login">
       <div className="card">
         <div className="left">
           <div className="logo-row">
-            <div className="logo-dot" />
-            <span>Bibliotech</span>
+            <span>BookSystem</span>
           </div>
-          <h1>Bem-vindo ao sistema</h1>
-          <p className="sub">Entre com suas credenciais abaixo</p>
+          <h1>Bem-vindo ao seu Estoque de Livros!</h1>
+          <p className="sub">Entre com seu E-mail e Senha abaixo.</p>
           <div className="pill-field">
-            <span className="icon">👤</span>
             <input
               type="text"
               placeholder="Usuário"
@@ -50,7 +50,6 @@ export default function Login() {
             />
           </div>
           <div className="pill-field">
-            <span className="icon">🔒</span>
             <input
               type="password"
               placeholder="Senha"
@@ -59,7 +58,6 @@ export default function Login() {
             />
           </div>
           <div className="aux-row">
-            <label className="remember"><input type="checkbox" /> Lembrar-me</label>
             <a className="muted" href="#">Esqueceu a senha?</a>
           </div>
           <div className="actions">
@@ -68,13 +66,8 @@ export default function Login() {
           </div>
           {error && <div className="error-msg">{error}</div>}
         </div>
-        <div className="right">
-          <div className="curve" />
-          <div className="layers">
-            <div className="layer l1" />
-            <div className="layer l2" />
-            <div className="layer l3" />
-          </div>
+        <div className="logo">
+          <img className="hero-image" src={bookImg} alt="Logo Bibliotech" />
         </div>
       </div>
     </div>

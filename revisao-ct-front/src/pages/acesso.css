@@ -108,16 +108,116 @@ body, html, #root { height: 100%; }
 .primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .muted { color: #7c7aa6; text-decoration: none; font-size: 14px; }
 .muted:hover { color: #5b43d6; }
-.right { position: relative; background: linear-gradient(135deg, #7c3aed, #6d28d9 60%, #4c1d95); }
-.curve { position: absolute; left: -26%; top: -8%; width: 140%; height: 140%; background: radial-gradient(120% 80% at 70% 50%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); border-top-left-radius: 1000px; border-bottom-left-radius: 1000px; }
-.layers { position: absolute; right: 10%; bottom: 14%; width: 52%; height: 52%; pointer-events: none; }
-.layer { position: absolute; inset: 0; border-radius: 18px; transform: rotate(-6deg) translateY(0); filter: blur(0.2px); }
-.layer.l1 { background: rgba(255,255,255,0.22); transform: rotate(-6deg) translateY(18px); }
-.layer.l2 { background: rgba(255,255,255,0.16); transform: rotate(-4deg) translateY(8px); }
-.layer.l3 { background: rgba(255,255,255,0.10); transform: rotate(-2deg); }
+.muted:active { opacity: .7; }
+.right { 
+  position: relative; 
+  background: linear-gradient(135deg, #7c3aed, #6d28d9 60%, #4c1d95); 
+}
+/* removed decorative glow behind the logo */
+.right::after { display: none; content: none; }
+.curve { 
+  position: absolute; 
+  left: -26%; 
+  top: -8%; 
+  width: 140%; 
+  height: 140%; 
+  background: radial-gradient(120% 80% at 70% 50%, rgba(255,255,255,0.18), transparent 60%), 
+              linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); 
+  border-top-left-radius: 1000px; 
+  border-bottom-left-radius: 1000px; 
+}
+.layers { 
+  position: absolute; 
+  right: 10%; 
+  bottom: 14%; 
+  width: 52%; 
+  height: 52%; 
+  pointer-events: none; 
+}
+.layer { 
+  position: absolute; 
+  inset: 0; 
+  border-radius: 18px; 
+  transform: rotate(-6deg) translateY(0); 
+  filter: blur(0.2px); 
+}
+.layer.l1 { 
+  background: rgba(255,255,255,0.22); 
+  transform: rotate(-6deg) translateY(18px); 
+  animation: floaty1 9s ease-in-out infinite; 
+}
+.layer.l2 { 
+  background: rgba(255,255,255,0.16); 
+  transform: rotate(-4deg) translateY(8px); 
+  animation: floaty2 10s ease-in-out infinite; 
+}
+.layer.l3 { 
+  background: rgba(255,255,255,0.10); 
+  transform: rotate(-2deg); 
+  animation: floaty3 11s ease-in-out infinite; 
+}
+
+@keyframes floaty1 {
+  0%   { transform: rotate(-6deg) translateY(18px); }
+  50%  { transform: rotate(-4deg) translateY(6px); }
+  100% { transform: rotate(-6deg) translateY(18px); }
+}
+@keyframes floaty2 {
+  0%   { transform: rotate(-4deg) translateY(8px); }
+  50%  { transform: rotate(-2deg) translateY(-2px); }
+  100% { transform: rotate(-4deg) translateY(8px); }
+}
+@keyframes floaty3 {
+  0%   { transform: rotate(-2deg) translateY(0); }
+  50%  { transform: rotate(-3deg) translateY(-6px); }
+  100% { transform: rotate(-2deg) translateY(0); }
+}
 
 @media (max-width: 980px) {
   .card { grid-template-columns: 1fr; }
   .right { min-height: 220px; }
   .curve { left: -10%; width: 120%; height: 120%; }
+}
+
+@media (max-width: 640px) {
+  .left { padding: 28px 22px; }
+  .left h1 { font-size: 28px; }
+  .card { border-radius: 22px; }
+}
+
+/* Scoped overrides for Acesso page */
+.access.screen { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; background: linear-gradient(180deg, rgba(124,58,237,0.12), rgba(167,139,250,0.16)); }
+.access .card { width: 100%; max-width: 1050px; min-height: 540px; background: #ffffff; border-radius: 26px; box-shadow: 0 30px 80px rgba(17, 12, 34, 0.18); display: grid; grid-template-columns: 1.05fr 0.95fr; overflow: hidden; position: relative; }
+.access .left { padding: 44px 48px; display: flex; flex-direction: column; gap: 18px; }
+.access .logo-row { display: flex; align-items: center; gap: 10px; color: #3c1a7a; font-weight: 700; }
+.access .logo-dot { width: 18px; height: 18px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 14px rgba(124,58,237,0.35); }
+.access .left h1 { margin: 4px 0; font-size: 32px; color: #312e81; letter-spacing: -0.02em; background: linear-gradient(180deg, #1f1b4b, #312e81); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.access .left .sub { margin: 0 0 10px; color: #6b7280; }
+.access .actions { display: flex; align-items: center; gap: 16px; }
+.access .primary { padding: 12px 26px; border-radius: 999px; border: 0; color: white; font-weight: 600; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 12px 24px rgba(124,58,237,0.35); cursor: pointer; transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+.access .primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.access .primary:focus-visible { outline: none; box-shadow: 0 0 0 6px rgba(124,58,237,0.18), 0 12px 24px rgba(124,58,237,0.35); }
+.access .muted { color: #7c7aa6; text-decoration: none; font-size: 14px; transition: color .18s ease, opacity .18s ease; }
+.access .muted:hover { color: #5b43d6; }
+.access .muted:active { opacity: .7; }
+.access .right { position: relative; background: linear-gradient(135deg, #7c3aed, #6d28d9 60%, #4c1d95); }
+.access .curve { position: absolute; left: -26%; top: -8%; width: 140%; height: 140%; background: radial-gradient(120% 80% at 70% 50%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); border-top-left-radius: 1000px; border-bottom-left-radius: 1000px; }
+.access .hero-image { position: absolute; right: 6%; top: 48%; bottom: auto; transform: translateY(-50%); width: 62%; max-width: 520px; height: auto; object-fit: contain; filter: drop-shadow(0 30px 50px rgba(17,12,34,.35)); animation: floaty2 8s ease-in-out infinite; }
+.access .layers { display: none !important; }
+.access .layer { position: absolute; inset: 0; border-radius: 18px; filter: blur(0.2px); }
+.access .layer.l1 { background: rgba(255,255,255,0.22); animation: floaty1 9s ease-in-out infinite; }
+.access .layer.l2 { background: rgba(255,255,255,0.16); animation: floaty2 10s ease-in-out infinite; }
+.access .layer.l3 { background: rgba(255,255,255,0.10); animation: floaty3 11s ease-in-out infinite; }
+
+@media (max-width: 980px) {
+  .access .card { grid-template-columns: 1fr; }
+  .access .right { min-height: 220px; }
+  .access .curve { left: -10%; width: 120%; height: 120%; }
+  .access .hero-image { right: 50%; left: auto; top: 60%; transform: translateX(50%) translateY(-50%); width: 68%; max-width: 520px; }
+}
+
+@media (max-width: 640px) {
+  .access .left { padding: 28px 22px; }
+  .access .left h1 { font-size: 28px; }
+  .access .card { border-radius: 22px; }
 }

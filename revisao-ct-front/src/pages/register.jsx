@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { createUser } from '../services/api'
-import './register.css'
+import './login.css'
+import bookImg from '../assets/book-removebg-preview.png'
 
 export default function Register() {
   const [login, setLogin] = useState('')
@@ -30,31 +31,28 @@ export default function Register() {
   }
 
   return (
-    <div className="screen">
+    <div className="screen login">
       <div className="card">
         <div className="left">
           <div className="logo-row">
-            <div className="logo-dot" />
-            <span>Bibliotech</span>
+            <span>BookSystem</span>
           </div>
           <h1>Criar conta</h1>
           <p className="sub">Preencha os campos para começar</p>
-          <div className="pill-field"><span className="icon">👤</span><input placeholder="Login" value={login} onChange={(e) => setLogin(e.target.value)} /></div>
-          <div className="pill-field"><span className="icon">🔒</span><input placeholder="Senha" type="password" value={senha} onChange={(e) => setSenha(e.target.value)} /></div>
-          <div className="pill-field"><span className="icon">🖼️</span><input placeholder="URL da foto (opcional)" value={fotoPerfil} onChange={(e) => setFotoPerfil(e.target.value)} /></div>
+          <div className="pill-field">
+            <input placeholder="Login" value={login} onChange={(e) => setLogin(e.target.value)} />
+          </div>
+          <div className="pill-field">
+            <input placeholder="Senha" type="password" value={senha} onChange={(e) => setSenha(e.target.value)} />
+          </div>
           <div className="actions">
             <button className="primary" onClick={handleRegister} disabled={loading}>{loading ? 'Cadastrando...' : 'Cadastrar'}</button>
             <Link to="/login" className="muted">Já tenho conta</Link>
           </div>
           {error && <div className="error-msg">{error}</div>}
         </div>
-        <div className="right">
-          <div className="curve" />
-          <div className="layers">
-            <div className="layer l1" />
-            <div className="layer l2" />
-            <div className="layer l3" />
-          </div>
+        <div className="logo">
+          <img className="hero-image" src={bookImg} alt="Logo Bibliotech" />
         </div>
       </div>
     </div>
